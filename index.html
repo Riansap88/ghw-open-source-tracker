@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHW Open Source Week Tracker</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;background:#0f172a;color:#e2e8f0}
+  h1{font-size:28px} p{color:#94a3b8;line-height:1.6}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:12px 0}
+  label{display:block;padding:10px 0;cursor:pointer}
+  input{accent-color:#facc15;width:18px;height:18px}
+  .bar{height:12px;background:#334155;border-radius:99px;overflow:hidden}
+  .bar div{height:100%;background:#facc15;width:0%}
+  button{background:#facc15;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+  a{color:#facc15}
+</style>
+</head>
+<body>
+<h1>GHW Open Source Week Tracker</h1>
+<p>A tiny open-source tracker for MLH Global Hack Week: Open Source Week, Dec 4-10, 2026. Tick a challenge when it is done, progress is saved in your browser. No account, no server, no build step.</p>
+<div class="card"><div id="pct">0% done</div><div class="bar"><div id="fill"></div></div></div>
+<div class="card" id="list"></div>
+<button onclick="resetAll()">Reset progress</button>
+<p><a href="https://github.com/Riansap88/ghw-open-source-tracker">View source on GitHub</a></p>
+<script>
+const items=[
+ "Register and check in to Open Source Week",
+ "Join a live workshop on Twitch",
+ "Complete a technical challenge",
+ "Complete a social challenge",
+ "Complete a design challenge",
+ "Contribute to an open-source repo",
+ "Share your project with the community"
+];
+const key="ghw-tracker-v1";
+let done=JSON.parse(localStorage.getItem(key)||"[]");
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML=items.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}> ${t}</label>`).join("");
+  const pct=Math.round(done.length/items.length*100);
+  document.getElementById("pct").textContent=`${done.length} of ${items.length} done (${pct}%)`;
+  document.getElementById("fill").style.width=pct+"%";
+  list.querySelectorAll("input").forEach(c=>c.onchange=e=>{
+    const i=+e.target.dataset.i;
+    done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);
+    localStorage.setItem(key,JSON.stringify(done)); render();
+  });
+}
+function resetAll(){done=[];localStorage.removeItem(key);render();}
+render();
+</script>
+</body>
+</html>
