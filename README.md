@@ -2,7 +2,7 @@
 
 A tiny open-source tracker for MLH Global Hack Week: Open Source Week, Dec 4-10, 2026.
 
-Tick a challenge when it is done. Progress is saved in your browser with localStorage. No account, no server, no build step.
+Tick a challenge when it is done. Progress is saved in your browser. No account, no server, no build step.
 
 ## Use it
 
